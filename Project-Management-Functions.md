@@ -32,5 +32,5 @@ You can use
 myproject.status() # to check the overall status of a project
 myproject.status(name) # to check the status of a specific circuit in a project
 ```
-## A note on accessing Projects from multiple processes
+## A note on accessing the same Project from multiple processes
 You can access a project from a separate process while it is running in another process.  You can use `project.status()` from the second process in order to check on the status of a project without stopping it.  If you change project settings or add or remove compilations while it is running in another process, changes will not take effect until that process is stopped and restarted.  It is not recommended to attempt to run a project from two processes at the same time.
