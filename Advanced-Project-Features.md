@@ -14,7 +14,7 @@ You can configure options that the compiler used by a project using `myproject["
 - **`heuristic`** is a function that takes a value from `error_func` and a search depth, and returns a `float`. It is used to order the priority queue used for searching. Setting this option overrides `search_type`.
 - **`solver`** is a solver object as defined in `search_compiler.solver`. It is used to set the numerical optimizer used to solve for circuit parameters. The default is `search_compiler.solver.COBYLA_Solver()`.
 - **`beams`** can be sets the number of nodes popped off of the priority queue during each search layer. The default is `-1`. Setting a positive value will cause the compiler to examine multiple search paths in parallel, and may result in faster runtimes. Setting a negative value will have the compiler calculate a number of beams to maximize CPU utilization.
-# Advanced Project Features
+# Project Management Functions
 There are a few more features that the Project class provides that might be needed. You may need to remove or reset compilations.
 ```
 myproject.remove_compilation("gate_name") # deletes all data relating to the specified gate and removes it from the project
