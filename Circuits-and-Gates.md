@@ -1,5 +1,23 @@
-The classes representing quantum gates are found in `circuits.py`, and are subclasses of `sc.circuits.QuantumStep`.
+The classes representing quantum gates are found in `circuits.py`, and are subclasses of `sc.circuits.QuantumStep`.  You will need to work with `QuantumStep` objects to crate custom gatesets, and you will get a `QuantumStep` object as a return value from compilation.
+```
+# Here are some examples of what you can do with QuantumStep objects
+U3 = sc.QiskitU3QubitStep()
+CNOT = sc.CNOTStep()
 
+# get the matrix that a gate represents in a numpy matrix format
+U3_unitary = U3.matrix([np.pi/2, np.pi/4, np./pi/6]) # the array of parameters must be provided
+CNOT_unitary = CNOT.matrix([]) # cnot takes no parameters so an empty array is provided
+
+# combine multiple gates to form a larger circuit
+mycircuit = ProductStep(KroneckerStep(U3,U3), CNOT) # note that mycircuit is itself an instance of QuantumStep
+
+# assemble a circuit to qiskit or qasm code (only if all components of the circuit implement the assemble function)
+v = [np.pi/2, np.pi/4, np./pi/6, np.pi/2, np.pi/4, np./pi/6] # an array that contains the parameters for all parameterized gates in the circuit.  Normally you get this array from the compiler.
+sc.assembler.assemble(mycircuit, v, sc.assembler.ASSEMBLY_OPENQASM)
+
+# produce a drawing of the circuit (this features is not fully fleshed out, and requires all components of the circuit to implement the _draw-assemble function
+mycircuit.draw()
+```
 # Provided Gates
 ## Single Qubit Gates
 * `ZXZXZQubitStep` - represents a single qubit gate using the RZ-RX90-RZ-RX90-RZ decomposition
