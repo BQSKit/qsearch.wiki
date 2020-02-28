@@ -1,3 +1,16 @@
+To synthesize with different gates or topologies, you will need to create an instance of an `sc.gatesets.Gateset` subclass.
+```
+# example: synthesizing for the ring topology
+import search_compiler as sc
+ring_gateset = sc.gatesets.QubitCNOTRing()
+
+# use your gateset with a project
+myproject = sc.Project("myproject")
+myproject["gateset"] = ring_gateset
+
+# or use it with SearchCompiler directly
+mycompiler = sc.SearchCompiler(gateset=ring_gateset)
+```
 # Provided Gatesets
 ## Basic Gatesets
 * `QubitCNOTLinear` - a gateset that is useful for synthesizing circuits with CNOTs and single qubit gates with the linear topology.  It is similar to `QiskitU3Linear`, but is slightly more efficient without sacrificing generality.  It is the default gateset.
