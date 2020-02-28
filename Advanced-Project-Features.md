@@ -4,6 +4,7 @@ import search_compiler as sc
 myproject = sc.Project("myproject")
 myproject["option"] = value
 ```
+In addition, the `Project` class has a few management functions.
 # Project Options
 You can configure options that the compiler used by a project using `myproject["config_key"] = config_value`. The supported keys are described here.
 - **`threshold`** is a `float` that defines the termination condition of the compilation. The compiler will return when it finds a circuit with a `error_func` value less than this threshold. The default value is `1e-10`.
