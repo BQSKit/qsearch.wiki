@@ -16,7 +16,7 @@ You can use
 myproject.status() # to check the overall status of a project
 myproject.status(name) # to check the status of a specific circuit in a project
 ```
-# Project Compiler Options
+# Project Options
 You can configure options that the compiler used by a project using `myproject["config_key"] = config_value`. The supported keys are described here.
 - **`threshold`** is a `float` that defines the termination condition of the compilation. The compiler will return when it finds a circuit with a `error_func` value less than this threshold. The default value is `1e-10`.
 - **`gateset`** is a `search_compiler.gatesets.Gateset` object that is used by the compiler. The default value is `search_compiler.gatesets.QubitCNOTLinear()`.
