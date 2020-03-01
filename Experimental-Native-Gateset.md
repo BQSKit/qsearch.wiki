@@ -2,7 +2,7 @@
 
 There is an *experimental* gateset that is implemented in native code to be faster. It implements a `QubitCNOTLinear` gateset. To use it, you must build and install the native library located in the `native/` directory. Below are the steps for doing so:
 
-1. Install openblas. On Debian based distros this is `libopenblas-dev`. On MacOS you can `brew install openblas`.
+1. Install openblas. On Debian based distros this is `libopenblas-dev`. On MacOS, you can install it via [Homebrew](https://brew.sh) `brew install openblas`.
 
 2. Install rustup via https://rustup.rs. Make sure to choose a nightly toolchain. The defaults for platform should be fine.
 
