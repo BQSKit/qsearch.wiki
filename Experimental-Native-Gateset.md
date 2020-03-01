@@ -3,7 +3,7 @@ There is an *experimental* gateset that is implemented in native code to be fast
 
 1. Install openblas. On Debian based distros this is `libopenblas-dev`. On macOS, you can install it via [Homebrew](https://brew.sh) as `brew install openblas`.
 
-2. Install rustup via https://rustup.rs. Make sure to choose a nightly toolchain. The defaults for platform should be fine.
+2. Install rustup via https://rustup.rs. *Make sure to choose a nightly toolchain.* The defaults for platform should be fine.
 
 3. Install maturin with `cargo install maturin`.  You may need to do `source ~/.cargo/env` first.
 
