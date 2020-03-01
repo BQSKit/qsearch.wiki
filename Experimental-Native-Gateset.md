@@ -16,7 +16,7 @@ There is an *experimental* gateset that is implemented in native code to be fast
 7. Done! You should now be able to use the `COBYLA_SolverNative` solver from `search_compiler.solver`.
 
 # Usage
-You can use the native gateset in order to achieve significantly faster synthesis speeds.
+You can use the native gateset in order to achieve significantly faster synthesis speeds.  Note that currently, only the default gateset, `QubitCNOTLinear`, is supported by the rust code.
 ```
 import search_compiler as sc
 # Use with a project (remember to use the default sc.QubitCNOTLinear() gateset)
