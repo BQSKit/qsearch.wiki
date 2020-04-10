@@ -12,8 +12,8 @@ You can configure options that the compiler used by a project using `myproject["
 - **`error_func`** is a distance function that compares two `numpy.matrix` objects. It must return `float` values that greater than or equal to zero such that input matrices that are close to the same will result in outputs close to zero. The default value is `search_compiler.utils.matrix_distance_squared`.
 - **`search_type`** is a `string` that can be set to `"breadth"` to perform a breadth-first search, or `"greedy"` to perform a greedy search using only `error_func`. When set to any other value, including the default, A* search is performed using `heuristic`.
 - **`heuristic`** is a function that takes a value from `error_func` and a search depth, and returns a `float`. It is used to order the priority queue used for searching. Setting this option overrides `search_type`.
-- **`solver`** is a solver object as defined in `search_compiler.solver`. It is used to set the numerical optimizer used to solve for circuit parameters. The default is `search_compiler.solver.COBYLA_Solver()`.
-- **`beams`** can be sets the number of nodes popped off of the priority queue during each search layer. The default is `-1`. Setting a positive value will cause the compiler to examine multiple search paths in parallel, and may result in faster runtimes. Setting a negative value will have the compiler calculate a number of beams to maximize CPU utilization.
+- **`solver`** is a solver object as defined in `search_compiler.solver`. It is used to set the numerical optimizer used to solve for circuit parameters. The default value is dynamically chosen based on the `gateset` and `error_func`.  Details are given below.
+- **`beams`** can be sets the number of nodes popped off of the priority queue during each search layer. The default is `-1`. Setting a positive value will cause the compiler to examine multiple search paths in parallel, and may result in faster runtimes. Setting a negative value will have the compiler calculate a number of beams to maximize CPU utilization.  Setting a value of 1 will use the fewest threads.
 # Project Management Functions
 There are a few more features that the Project class provides that might be needed. You may need to remove or reset compilations.
 ```
@@ -26,6 +26,12 @@ You can also get output in the form of `search_compiler.circuits.QuantumStep` ob
 ```
 # circuit is a QuantumStep object, and vector is a numpy array of floats, to be used by certain QuantumStep functions
 circuit, vector = myproject.get_result("gate_name")
+
+# U is the numpy ndarray that was specified as the target unitary when adding this gate
+U = myproject.get_target("gate_name")
+
+# time is the numer of seconds it took to compile the gate, or None if the gate has not finished compiling.=
+time = myproject.get_time("gate_name")
 ```
 You can use
 ```
@@ -34,3 +40,6 @@ myproject.status(name) # to check the status of a specific circuit in a project
 ```
 ## A note on accessing the same Project from multiple processes
 You can access a project from a separate process while it is running in another process.  You can use `project.status()` from the second process in order to check on the status of a project without stopping it.  If you change project settings or add or remove compilations while it is running in another process, changes will not take effect until that process is stopped and restarted.  It is not recommended to attempt to run a project from two processes at the same time.
+
+## Dynamic Solver Default Behavior
+If no solver is provided, a Project will choose a solver dynamically based on the provided `gateset` and `error_func`, based on the following rules.  If `error_func` is `matrix_distance_squared` and the `gateset` is one of the provided gatesets consisting of `CNOT` and single qubit gates, `LeastSquares_Jac_Solver` will be used.  Otherwise, if the `gateset` has implementations of the jacobian, `BFGS_Jac_Solver` will be used.  Otherwise, `COBYLA_Solver` will be used.  The default settings of these parameters will cause `LeastSquares_Jac_Solver` to be chosen.  Additionally, if the [Native Gateset](https://github.com/WolfLink/search_compiler/wiki/Native-Gateset) is installed and compatible with the given `gateset`, it will be used.
