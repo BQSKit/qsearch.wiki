@@ -1,4 +1,4 @@
-To synthesize with different gates or topologies, you will need to create an instance of an `sc.gatesets.Gateset` subclass.
+To synthesize with different gates or topologies, you will need to create an instance of an `search_compiler.gatesets.Gateset` subclass.
 ```
 # example: synthesizing for the ring topology
 import search_compiler as sc
