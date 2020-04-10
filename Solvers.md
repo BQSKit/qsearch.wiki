@@ -1,4 +1,4 @@
-The `search_compiler.solver.Solver` class is used in both `Project`s and manually created `SearchCompiler`s.  It defines which numerical optimizer is used when solving for parameters.
+The `sc.solver.Solver` class is used in both `Project`s and manually created `SearchCompiler`s.  It defines which numerical optimizer is used when solving for parameters.
 
 # Provided Solvers
 ## Jacobian Solvers
