@@ -26,9 +26,9 @@ custom_assembly = sc.assembler.DictionaryAssembly(dictionary)
 ```
 * **`dictionary`** - The dictionary that defines the assembly conversion.
 The dictionary should have this entry:
-* `"initial"` - a string format that is used at the beginning of the assembly output.  It is provided with the number of qubits used by the circuit.
+* **`"initial"`** - a string format that is used at the beginning of the assembly output.  It is provided with the number of qubits used by the circuit.
 It then should have entries of this format:
-* `"Gate Name"` - a string format that is used to implement the specified gate.  It is provided with the parameters for the gate, followed by the index or indices of the qubit(s) that the gate is performed on.
+* **`"Gate Name"`** - a string format that is used to implement the specified gate.  It is provided with the parameters for the gate, followed by the index or indices of the qubit(s) that the gate is performed on.
 The provided assembly implementations implement the following gate names: `"X"`, `"Y"`, `"Z"`, `"U3"`, `"CNOT"`.  See the bottom of `sc.assembler` for example dictionaries.
 
 # Advanced Custom Assembling with QuantumAssembly Objects
@@ -41,7 +41,7 @@ The `initialize` function returns a string that is used at the beginning of the 
 parse(segment)
 ```
 The `parse` function is called once for each gate, and returns the string that should be appended to the assembled output for that gate.  It is provided with `segment`, a tuple containing information about the assembled gate.  This tuple currently has the following format:
-* `segment[0]` - currently unused but reserved for future use.
-* `segment[1]` - gate type identifier as a string.  Examples include `"X"`, `"Y"`, `"Z"`, `"U3"`, and `"CNOT"`.
-* `segment[2]` - gate parameters as a `numpy` `ndarray`.  For example, for `"U3"`, there would be 3 parameters.  For `"CNOT"`, there would be 0, so this `ndarray` will be empty.
-* `segment[3]` - qubit indices used as a list.  For example, single qubit gates would have a list containing a single index, but `"CNOT"` would have a list of the form [control, target].
+* **`segment[0]`** - currently unused but reserved for future use.
+* **`segment[1]`** - gate type identifier as a string.  Examples include `"X"`, `"Y"`, `"Z"`, `"U3"`, and `"CNOT"`.
+* **`segment[2]`** - gate parameters as a `numpy` `ndarray`.  For example, for `"U3"`, there would be 3 parameters.  For `"CNOT"`, there would be 0, so this `ndarray` will be empty.
+* **`segment[3]`** - qubit indices used as a list.  For example, single qubit gates would have a list containing a single index, but `"CNOT"` would have a list of the form [control, target].
