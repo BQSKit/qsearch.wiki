@@ -3,9 +3,9 @@ Once your project has finished running, you can assemble its output:
 ```
 myproject.assemble(name, language, write_location)
 ```
-* `name` - the name of the compilation you are assembling.  This is the name specified when adding the unitary to the project with `add_compilation`.
-* `language` - a `sc.assembler.QuantumAssembly` object.  The default value is `sc.assembler.ASSEMBLY_IBMOPENQASM`.  Other provided options are `sc.assembler.ASSEMBLY_QISKIT` and `sc.assembler.ASSEMBLY_OPENQASM`.  See below for more information.
-* `write_location` - a filepath to write the output to.  The default value is `None`, causing the output to be returned as a string instead.
+* **`name`** - the name of the compilation you are assembling.  This is the name specified when adding the unitary to the project with `add_compilation`.
+* **`language`** - a `sc.assembler.QuantumAssembly` object.  The default value is `sc.assembler.ASSEMBLY_IBMOPENQASM`.  Other provided options are `sc.assembler.ASSEMBLY_QISKIT` and `sc.assembler.ASSEMBLY_OPENQASM`.  See below for more information.
+* **`write_location`** - a filepath to write the output to.  The default value is `None`, causing the output to be returned as a string instead.
 
 # Assembling without Projects
 Once you have the `circuit` and `vector` output from `SearchCompiler`, you can assemble it using `sc.assembler.assemble`.
@@ -13,9 +13,9 @@ Once you have the `circuit` and `vector` output from `SearchCompiler`, you can a
 import search_compiler as sc
 sc.assembler.assemble(circuit, vector, assembly, write_location)
 ```
-* `circuit` - the circuit structure as an `sc.circuits.QuantumStep` object, returned by calling `compile` on a `SearchCompiler` or `get_result` on a `Project`.
-* `vector` - the `numpy` `ndarray` of parameters that accompany the `circuit`, returned by calling `compile` on a `SearchCompiler` or `get_result` on a `Project`.
-* `language` - a `sc.assembler.QuantumAssembly` object used to translate the intermediate format into the output format.  See below for more information.
+* **`circuit`** - the circuit structure as an `sc.circuits.QuantumStep` object, returned by calling `compile` on a `SearchCompiler` or `get_result` on a `Project`.
+* **`vector`** - the `numpy` `ndarray` of parameters that accompany the `circuit`, returned by calling `compile` on a `SearchCompiler` or `get_result` on a `Project`.
+* **`language`** - a `sc.assembler.QuantumAssembly` object used to translate the intermediate format into the output format.  See below for more information.
 `write_location` - a filepath that the output will be written to.  Its default value is `None`, causing the output to be returned as a string instead.
 
 
@@ -24,7 +24,7 @@ The easiest way to customize the assembly is by using `DictionaryAssembly`.
 ```
 custom_assembly = sc.assembler.DictionaryAssembly(dictionary)
 ```
-* `dictionary` - The dictionary that defines the assembly conversion.
+* **`dictionary`** - The dictionary that defines the assembly conversion.
 The dictionary should have this entry:
 * `"initial"` - a string format that is used at the beginning of the assembly output.  It is provided with the number of qubits used by the circuit.
 It then should have entries of this format:
