@@ -1,6 +1,6 @@
 ## Building and Installing
 
-If you are on a 64 bit macOS or Linux, you can install via `pip3 install search_compiler[native]`.
+If you are on a 64 bit macOS or Linux, you can install via `pip3 install search_compiler[native]`.  As of version 1.2.0, the Rust code should be installed automatically when you install `search_compiler`.
 
 On Linux or MacOS, you can also build and install scrs from source using a system installation of `openblas`.
 
