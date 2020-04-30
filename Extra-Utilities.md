@@ -11,4 +11,4 @@ There are some extra utilities that can be found in `search_compiler.utils`.  Mo
 
 * `matrix_distance_squared_jac` - This is a function used to calculate the Jacobian for `matrix_distance_squared`, and is a good example of how to write a Jacobian of custom distance functions, which is necessary in order to take advantage of Jacobian solvers.
 
-* `matrix_residuals` - This is the residuals function that `search_compiler.solver.LeastSquares_Jac_Solver` minimizes.  It also has a `matrix_residuals_jac` implementation.
+* `matrix_residuals` - This is the residuals function that `search_compiler.solver.LeastSquares_Jac_Solver` minimizes.  It also has a `matrix_residuals_jac` implementation.  Note that the LeastSquares solver uses a different format, so `eval_func` must be specified in addition to `error_func` if you are customizing it.  The default settings will automatically change `eval_func` for you when using LeastSquares.
