@@ -31,7 +31,7 @@ It then should have entries of this format:
 * `"Gate Name"` - a string format that is used to implement the specified gate.  It is provided with the parameters for the gate, followed by the index or indices of the qubit(s) that the gate is performed on.
 The provided assembly implementations implement the following gate names: `"X"`, `"Y"`, `"Z"`, `"U3"`, `"CNOT"`.  See the bottom of `sc.assembler` for example dictionaries.
 
-# Advanced Custom Assembly with QuantumAssembly Objects
+# Advanced Custom Assembling with QuantumAssembly Objects
 The `QuantumAssembly` class is used to convert from our intermediate format to the final output format.  `DictionaryAssembly` is a the provided implementation of `QuantumAssembly`.  It must implement two functions:
 ```
 initialize(dits)
