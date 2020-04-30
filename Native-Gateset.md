@@ -26,7 +26,7 @@ Incidently, this is how the packages on PyPi are built.
 ## Usage
 You can use the native gateset in order to achieve significantly faster synthesis speeds.
 A "supported gateset" is one that uses only some combination of constant gates, `QiskitU3QubitStep`, `XZXZPartialQubitStep`, and `ZXZXZQubitStep`. Currently if you use any of the
-following solvers with a supported gateset, you should get the speed advantage:
+following solvers with a supported gateset, you should get the speed advantage.  These solvers will be chosen automatically when available if the default solver setting has not been overridden:
 
  - `COBYLA_SolverNative`
  - `BFGS_Jac_SolverNative`
