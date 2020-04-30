@@ -14,6 +14,22 @@ You can configure options that the compiler used by a project using `myproject["
 - **`heuristic`** is a function that takes a value from `error_func` and a search depth, and returns a `float`. It is used to order the priority queue used for searching. Setting this option overrides `search_type`.
 - **`solver`** is a [`sc.solver.Solver`](https://github.com/WolfLink/search_compiler/wiki/Solvers) object. It is used to set the numerical optimizer used to solve for circuit parameters. The default value is dynamically chosen based on the `gateset` and `error_func`.  Details are given below.
 - **`beams`** can be sets the number of nodes popped off of the priority queue during each search layer. The default is `-1`. Setting a positive value will cause the compiler to examine multiple search paths in parallel, and may result in faster runtimes. Setting a negative value will have the compiler calculate a number of beams to maximize CPU utilization.  Setting a value of 1 will use the fewest threads.
+
+# Project Output
+Once you run your project, you will want to retrieve the results.  Here are some functions to help with that.
+```
+compilations = myproject.compilations
+```
+Returns a list of compilation names, as specified when `add_compilation` is called.
+```
+structure, vector = myproject.get_result(name)
+```
+Returns the structure and vector objects representing the final solution circuit.  See the "Return Values" section of [Advanced Compiler Features](https://github.com/WolfLink/search_compiler/wiki/Advanced-Compiler-Features) for more information.
+```
+myproject.assemble(name, language, write_location)
+```
+Assembles the final solution circuit and outputs it as another format.  See [Assembling and Exporting](https://github.com/WolfLink/search_compiler/wiki/Assembling-and-Exporting) for more information.
+
 # Project Management Functions
 There are a few more features that the Project class provides that might be needed. You may need to remove or reset compilations.
 ```
