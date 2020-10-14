@@ -1,5 +1,7 @@
 Welcome to the search_compiler wiki!
 
+# **This wiki is currently outdated.  Use [qsearch.readthedocs.io](https://qsearch.readthedocs.io/en/latest/) instead.**
+
 ## Working with nonlinear topologies
 The default topology is linear.  To synthesize for another topology, you will need to choose a gateset for your desired topology, usually either `QubitCNOTRing` or `QubitCNOTAdjacencyList`, but custom gatesets are also supported.  See [Gatesets](https://github.com/WolfLink/search_compiler/wiki/Gatesets) for more information.
 
